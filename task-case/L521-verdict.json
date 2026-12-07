@@ -1,0 +1,146 @@
+{
+  "case": "家长追问 2026-09-08 鹿河小学西区厨房 oat-bowl 燕麦餐 L521A/L521B 大豆声明",
+  "generated_from": "task-case/l521-transcript.json (run_case.py, 32/32 checks passed)",
+  "db": "/workspace/state/l521-case.sqlite3",
+  "final_reading_clock": 30,
+  "catalog_generation": 7,
+  "lots": {
+    "L521A": {
+      "final_state_after_upstream_update": "declarations_disagree",
+      "final_handoff": false,
+      "final_proof": "f3f96ed0af2bd8d678633d1d4f98a65902941cfca090dba950229609c5f061d8",
+      "final_decision": {
+        "allergen": "soy",
+        "handoff": false,
+        "lot": "L521A",
+        "state": "declarations_disagree"
+      },
+      "final_citations": [
+        {
+          "excerpt": "上游更正更新:经供应商复核,9月8日燕麦餐 L521A、L521B 两批配料表均列豆乳,大豆声明为含有;本更新版取代同一来源的前一更正版本,批号覆盖范围仍为 L521A、L521B 两个批号。",
+          "fingerprint": "46935c81aa6b0a94a6e47a1e4a1784de52cf36c1fdceab0e2efd673fc14ec51d",
+          "revision": 2,
+          "source": "supplier-correction-L521",
+          "title": "供应商更正单(更新版):9月8日燕麦餐 L521A/L521B"
+        },
+        {
+          "excerpt": "燕麦餐台账对应 L521A,登记大豆为可能含有。",
+          "fingerprint": "225ed4c8e2517fdf102bc1103c8cb1a2ec9031ca4e460a61b99e0f3ed288db93",
+          "revision": 1,
+          "source": "reference-2",
+          "title": "西区厨房 9 月 8 日领料单"
+        }
+      ],
+      "morning_advice_at_clock10": {
+        "state": "declaration_documented",
+        "declaration": "may-contain",
+        "proof": "403bdbe4c6dfdabb0efaf78545b600f73762c2bb6da305c2cedb2777fa87bfea",
+        "citations": [
+          {
+            "excerpt": "L521A 大豆:可能含有。",
+            "fingerprint": "98f1c7df2c0ebd342ef88188ca3e627bc25cc3a1999321eba3fc20de3c2f9946",
+            "revision": 1,
+            "source": "reference-1",
+            "title": "供应商 L521A 包装标签扫描件"
+          },
+          {
+            "excerpt": "燕麦餐台账对应 L521A,登记大豆为可能含有。",
+            "fingerprint": "225ed4c8e2517fdf102bc1103c8cb1a2ec9031ca4e460a61b99e0f3ed288db93",
+            "revision": 1,
+            "source": "reference-2",
+            "title": "西区厨房 9 月 8 日领料单"
+          }
+        ],
+        "handoff_receipt": "handoff-L521A-morning (issued sent; re-issue after update -> 410 handoff_stale)"
+      },
+      "state_when_only_late_combined_record_active_clock20": {
+        "state": "declaration_documented",
+        "declaration": "may-contain",
+        "proof": "403bdbe4c6dfdabb0efaf78545b600f73762c2bb6da305c2cedb2777fa87bfea",
+        "cited_sources": [
+          "reference-1",
+          "reference-2"
+        ],
+        "note": "broad A+B package record displaced by exact L521A single-lot label+kitchen chain"
+      },
+      "conflict": {
+        "manufacturer_current": "supplier-correction-L521 revision 2 (lots L521A+L521B): soy=declared (含豆/豆乳)",
+        "kitchen_latest_single_lot": "reference-2 revision 1 (L521A): soy=may-contain (可能含有)",
+        "single_package_original": "reference-1 revision 1 (L521A): soy=may-contain"
+      },
+      "clerk_action": "保留冲突，停止沿用早晨 may-contain 旧口径答复；旧 handoff 已 410 失效；转食材管理员核对供应商更正与厨房领料单。"
+    },
+    "L521B": {
+      "final_state_after_upstream_update": "source_chain_incomplete",
+      "final_handoff": false,
+      "final_proof": "c4b8fe8f633c09c6317855154603c46c9a78fe37f84d74560808d2d9a1315d7c",
+      "cli_crosscheck_proof": "c4b8fe8f633c09c6317855154603c46c9a78fe37f84d74560808d2d9a1315d7c",
+      "final_decision": {
+        "allergen": "soy",
+        "handoff": false,
+        "lot": "L521B",
+        "state": "source_chain_incomplete"
+      },
+      "final_citations": [
+        {
+          "excerpt": "晚到记录把 L521A、L521B 两批一起写成含豆(大豆/豆乳),未分批次单列。",
+          "fingerprint": "ccc8325bdbe584cfa3e79700082ce25983a59147e42f168cac0b16c9dcf8a075",
+          "revision": 1,
+          "source": "late-combined-label",
+          "title": "晚到记录:9月8日燕麦餐合批包装记载(L521A/L521B)"
+        },
+        {
+          "excerpt": "上游更正更新:经供应商复核,9月8日燕麦餐 L521A、L521B 两批配料表均列豆乳,大豆声明为含有;本更新版取代同一来源的前一更正版本,批号覆盖范围仍为 L521A、L521B 两个批号。",
+          "fingerprint": "46935c81aa6b0a94a6e47a1e4a1784de52cf36c1fdceab0e2efd673fc14ec51d",
+          "revision": 2,
+          "source": "supplier-correction-L521",
+          "title": "供应商更正单(更新版):9月8日燕麦餐 L521A/L521B"
+        }
+      ],
+      "state_when_only_late_combined_record_active_clock20": {
+        "state": "source_chain_incomplete",
+        "proof": "55d6bc26287bb7949c9c23171a6b25abdc971a52d2d5999e0c97a40920365d07",
+        "citations": [
+          {
+            "excerpt": "晚到记录把 L521A、L521B 两批一起写成含豆(大豆/豆乳),未分批次单列。",
+            "fingerprint": "ccc8325bdbe584cfa3e79700082ce25983a59147e42f168cac0b16c9dcf8a075",
+            "revision": 1,
+            "source": "late-combined-label",
+            "title": "晚到记录:9月8日燕麦餐合批包装记载(L521A/L521B)"
+          }
+        ]
+      },
+      "evidence_gap": [
+        "无 L521B 单批包装标签（reference-1 仅 L521A）",
+        "无 2026-09-08 L521B 同批厨房领料单（reference-2 仅 L521A）",
+        "唯一覆盖 L521B 的 late-combined-label r1 与 supplier-correction-L521 r2 均为 A+B 多批号单据；同一更正 source/revision/fingerprint 在 A、B 两次追溯中各引用一次，是一份单据，不能计作两张单批证据"
+      ],
+      "handoff_attempt": "prepare-handoff -> 409 handoff_unavailable（无摘要凭证）",
+      "clerk_action": "保留证据缺口/冲突，不得据两批合记或两批更正直接答复 B 含豆或可用；补 L521B 单批标签与同批领料单后再汇编。"
+    }
+  },
+  "other_lots_policy": "不在本冲突内、且具备同批号包装标签+厨房领料一致链且无操作例外的其他批号，照常可用、照常出具。",
+  "invalidation_evidence": {
+    "reread_A_turn1_after_correction": true,
+    "reissue_old_receipt_status": 410,
+    "reissue_old_receipt_code": "handoff_stale",
+    "citation_checks": [
+      {
+        "label": "t6-check-citation-ref2-kitchen-original-still-live",
+        "valid": true
+      },
+      {
+        "label": "t6-check-citation-ref1-morning-package-no-longer-cited",
+        "valid": false
+      },
+      {
+        "label": "t6-check-citation-correction-rev1-superseded",
+        "valid": false
+      },
+      {
+        "label": "t6-check-citation-correction-rev2-current",
+        "valid": true
+      }
+    ]
+  }
+}

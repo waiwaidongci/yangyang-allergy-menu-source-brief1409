@@ -1,0 +1,2008 @@
+{
+  "case": "2026-09-08 oat-bowl soy L521A/L521B parent follow-up",
+  "db": "/workspace/state/l521-case.sqlite3",
+  "workspace_root": "/workspace",
+  "collection_state": {
+    "id": "allergy-desk",
+    "clock": 30,
+    "generation": 7
+  },
+  "checks": [
+    {
+      "name": "morning intake accepts exactly the two valid single-lot documents",
+      "ok": true,
+      "detail": {
+        "accepted": 2,
+        "rejected": [
+          {
+            "code": "invalid_source",
+            "row": 3
+          }
+        ],
+        "replayed": false,
+        "sources": [
+          {
+            "changed": true,
+            "revision": 1,
+            "source": "reference-1"
+          },
+          {
+            "changed": true,
+            "revision": 1,
+            "source": "reference-2"
+          }
+        ]
+      }
+    },
+    {
+      "name": "A@10 documented may-contain via the two single-lot originals",
+      "ok": true,
+      "detail": {
+        "allergen": "soy",
+        "classification": "label-transcription-only",
+        "correction": false,
+        "declaration": "may-contain",
+        "handoff": true,
+        "lot": "L521A",
+        "state": "declaration_documented"
+      }
+    },
+    {
+      "name": "A@10 citations are exactly reference-1 + reference-2",
+      "ok": true,
+      "detail": [
+        "reference-1",
+        "reference-2"
+      ]
+    },
+    {
+      "name": "B@10 has no evidence yet (similar lot cannot reuse A labels)",
+      "ok": true,
+      "detail": {
+        "handoff": false,
+        "state": "evidence_unavailable"
+      }
+    },
+    {
+      "name": "A question opens at turn 1 with the clock-10 proof",
+      "ok": true,
+      "detail": {
+        "turn": 1
+      }
+    },
+    {
+      "name": "A morning handoff reaches draft",
+      "ok": true,
+      "detail": {
+        "receipt": "handoff-L521A-morning",
+        "state": "draft",
+        "turn": 1
+      }
+    },
+    {
+      "name": "A morning handoff is sent with the may-contain decision",
+      "ok": true,
+      "detail": {
+        "citations": [
+          {
+            "excerpt": "L521A 大豆:可能含有。",
+            "fingerprint": "98f1c7df2c0ebd342ef88188ca3e627bc25cc3a1999321eba3fc20de3c2f9946",
+            "revision": 1,
+            "source": "reference-1",
+            "title": "供应商 L521A 包装标签扫描件"
+          },
+          {
+            "excerpt": "燕麦餐台账对应 L521A,登记大豆为可能含有。",
+            "fingerprint": "225ed4c8e2517fdf102bc1103c8cb1a2ec9031ca4e460a61b99e0f3ed288db93",
+            "revision": 1,
+            "source": "reference-2",
+            "title": "西区厨房 9 月 8 日领料单"
+          }
+        ],
+        "decision": {
+          "allergen": "soy",
+          "classification": "label-transcription-only",
+          "correction": false,
+          "declaration": "may-contain",
+          "handoff": true,
+          "lot": "L521A",
+          "state": "declaration_documented"
+        },
+        "receipt": "handoff-L521A-morning",
+        "state": "sent",
+        "token": "1d5967049c3c47e2cb281497ce57c0997d16c2035f14df7b2f4db8c5ba47fdaa",
+        "turn": 1
+      }
+    },
+    {
+      "name": "reading clock advances 10 -> 20",
+      "ok": true,
+      "detail": {
+        "clock": 20,
+        "generation": 3
+      }
+    },
+    {
+      "name": "late combined two-lot record accepted",
+      "ok": true,
+      "detail": {
+        "accepted": 1,
+        "rejected": [],
+        "replayed": false,
+        "sources": [
+          {
+            "changed": true,
+            "revision": 1,
+            "source": "late-combined-label"
+          }
+        ]
+      }
+    },
+    {
+      "name": "A keeps may-contain: exact single-lot label+kitchen beat the broad A+B record",
+      "ok": true,
+      "detail": {
+        "allergen": "soy",
+        "classification": "label-transcription-only",
+        "correction": false,
+        "declaration": "may-contain",
+        "handoff": true,
+        "lot": "L521A",
+        "state": "declaration_documented"
+      }
+    },
+    {
+      "name": "broad two-lot late record is excluded from A citations",
+      "ok": true,
+      "detail": [
+        "reference-1",
+        "reference-2"
+      ]
+    },
+    {
+      "name": "B with only the broad combined label lacks the package+kitchen chain",
+      "ok": true,
+      "detail": {
+        "decision": {
+          "allergen": "soy",
+          "handoff": false,
+          "lot": "L521B",
+          "state": "source_chain_incomplete"
+        },
+        "sources": [
+          "late-combined-label"
+        ]
+      }
+    },
+    {
+      "name": "two-lot correction rev1 accepted as one source revision",
+      "ok": true,
+      "detail": {
+        "accepted": 1,
+        "rejected": [],
+        "replayed": false,
+        "sources": [
+          {
+            "changed": true,
+            "revision": 1,
+            "source": "supplier-correction-L521"
+          }
+        ]
+      }
+    },
+    {
+      "name": "A now conflicts: active two-lot correction says declared vs kitchen may-contain",
+      "ok": true,
+      "detail": {
+        "allergen": "soy",
+        "handoff": false,
+        "lot": "L521A",
+        "state": "declarations_disagree"
+      }
+    },
+    {
+      "name": "A@corr1 citations = correction rev1 (one multi-lot source) + A kitchen record",
+      "ok": true,
+      "detail": [
+        [
+          "supplier-correction-L521",
+          1
+        ],
+        [
+          "reference-2",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "B still incomplete: the shared two-lot correction is not a B single-lot chain",
+      "ok": true,
+      "detail": {
+        "decision": {
+          "allergen": "soy",
+          "handoff": false,
+          "lot": "L521B",
+          "state": "source_chain_incomplete"
+        },
+        "cites": [
+          [
+            "late-combined-label",
+            1
+          ],
+          [
+            "supplier-correction-L521",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "name": "reread of morning A turn reports changed proof",
+      "ok": true,
+      "detail": {
+        "changed": true
+      }
+    },
+    {
+      "name": "old morning handoff is rejected 410 handoff_stale after upstream correction",
+      "ok": true,
+      "detail": {
+        "error": {
+          "code": "handoff_stale",
+          "message": "The handoff evidence or its access has changed"
+        }
+      }
+    },
+    {
+      "name": "B thread opens but its decision is not issuable",
+      "ok": true,
+      "detail": {
+        "allergen": "soy",
+        "handoff": false,
+        "lot": "L521B",
+        "state": "source_chain_incomplete"
+      }
+    },
+    {
+      "name": "B handoff preparation refused 409 handoff_unavailable (no summary credential)",
+      "ok": true,
+      "detail": {
+        "error": {
+          "code": "handoff_unavailable",
+          "message": "Refresh and resolve the evidence before handoff"
+        }
+      }
+    },
+    {
+      "name": "refining the A thread to L521B stores turn 2 with the incomplete B decision",
+      "ok": true,
+      "detail": {
+        "turn": 2,
+        "decision": {
+          "allergen": "soy",
+          "handoff": false,
+          "lot": "L521B",
+          "state": "source_chain_incomplete"
+        }
+      }
+    },
+    {
+      "name": "reading clock advances 20 -> 30 for the upstream update",
+      "ok": true,
+      "detail": {
+        "clock": 30,
+        "generation": 6
+      }
+    },
+    {
+      "name": "same correction source accepts contiguous revision 2 (the upstream update)",
+      "ok": true,
+      "detail": {
+        "accepted": 1,
+        "rejected": [],
+        "replayed": false,
+        "sources": [
+          {
+            "changed": true,
+            "revision": 2,
+            "source": "supplier-correction-L521"
+          }
+        ]
+      }
+    },
+    {
+      "name": "A final still conflicts after the update (old may-contain advice stays void)",
+      "ok": true,
+      "detail": {
+        "allergen": "soy",
+        "handoff": false,
+        "lot": "L521A",
+        "state": "declarations_disagree"
+      }
+    },
+    {
+      "name": "A final cites the UPDATED correction revision 2 plus reference-2",
+      "ok": true,
+      "detail": [
+        [
+          "supplier-correction-L521",
+          2
+        ],
+        [
+          "reference-2",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "correction revision change produces a new version fingerprint/proof",
+      "ok": true,
+      "detail": {
+        "fp1": "0e2c236da02b",
+        "fp2": "46935c81aa6b"
+      }
+    },
+    {
+      "name": "B final remains chain-incomplete and cites correction revision 2 as one shared doc",
+      "ok": true,
+      "detail": {
+        "decision": {
+          "allergen": "soy",
+          "handoff": false,
+          "lot": "L521B",
+          "state": "source_chain_incomplete"
+        },
+        "cites": [
+          [
+            "late-combined-label",
+            1
+          ],
+          [
+            "supplier-correction-L521",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "name": "turn-1 morning answer remains changed versus its stored proof at final clock",
+      "ok": true,
+      "detail": {
+        "changed": true
+      }
+    },
+    {
+      "name": "citation verification ref2-kitchen-original-still-live valid=True",
+      "ok": true,
+      "detail": {
+        "authority_epoch": 1,
+        "citation": {
+          "excerpt": "燕麦餐台账对应 L521A,登记大豆为可能含有。",
+          "fingerprint": "225ed4c8e2517fdf102bc1103c8cb1a2ec9031ca4e460a61b99e0f3ed288db93",
+          "revision": 1,
+          "source": "reference-2",
+          "title": "西区厨房 9 月 8 日领料单"
+        },
+        "valid": true
+      }
+    },
+    {
+      "name": "citation verification ref1-morning-package-no-longer-cited valid=False",
+      "ok": true,
+      "detail": {
+        "authority_epoch": 1,
+        "valid": false
+      }
+    },
+    {
+      "name": "citation verification correction-rev1-superseded valid=False",
+      "ok": true,
+      "detail": {
+        "authority_epoch": 1,
+        "valid": false
+      }
+    },
+    {
+      "name": "citation verification correction-rev2-current valid=True",
+      "ok": true,
+      "detail": {
+        "authority_epoch": 1,
+        "citation": {
+          "excerpt": "上游更正更新:经供应商复核,9月8日燕麦餐 L521A、L521B 两批配料表均列豆乳,大豆声明为含有;本更新版取代同一来源的前一更正版本,批号覆盖范围仍为 L521A、L521B 两个批号。",
+          "fingerprint": "46935c81aa6b0a94a6e47a1e4a1784de52cf36c1fdceab0e2efd673fc14ec51d",
+          "revision": 2,
+          "source": "supplier-correction-L521",
+          "title": "供应商更正单(更新版):9月8日燕麦餐 L521A/L521B"
+        },
+        "valid": true
+      }
+    }
+  ],
+  "all_checks_passed": true,
+  "key_proofs": {
+    "A_clock10_morning_may_contain": "403bdbe4c6dfdabb0efaf78545b600f73762c2bb6da305c2cedb2777fa87bfea",
+    "A_clock20_correction_v1_disagree": "53376e6a1bcf3780b0a86aab92b4a9da575865ef8b3b012df952d6dac7e45c96",
+    "A_clock30_after_update_disagree": "f3f96ed0af2bd8d678633d1d4f98a65902941cfca090dba950229609c5f061d8"
+  },
+  "key_fingerprints": {
+    "reference-1_rev1_A_package_t0": "98f1c7df2c0ebd342ef88188ca3e627bc25cc3a1999321eba3fc20de3c2f9946",
+    "reference-2_rev1_A_kitchen_t0": "225ed4c8e2517fdf102bc1103c8cb1a2ec9031ca4e460a61b99e0f3ed288db93",
+    "supplier-correction-L521_rev1": "0e2c236da02b74a9fcde301353577944cbc5383cf3aaedfdfeff443ad1dca822",
+    "supplier-correction-L521_rev2": "46935c81aa6b0a94a6e47a1e4a1784de52cf36c1fdceab0e2efd673fc14ec51d"
+  },
+  "catalog_versions": [
+    {
+      "source": "late-combined-label",
+      "revision": 1,
+      "known_at": 20,
+      "starts": 20,
+      "until": 90,
+      "scope": "reader",
+      "withdrawn": 0,
+      "digest": "59fda8695f31a9fb13a0013424a7d38122cf19cc0cfe108cb0f6ba9367288bbb",
+      "title": "晚到记录:9月8日燕麦餐合批包装记载(L521A/L521B)",
+      "excerpt": "晚到记录把 L521A、L521B 两批一起写成含豆(大豆/豆乳),未分批次单列。",
+      "lots": [
+        "L521A",
+        "L521B"
+      ],
+      "document": "package-label",
+      "declarations": {
+        "soy": "declared"
+      }
+    },
+    {
+      "source": "reference-1",
+      "revision": 1,
+      "known_at": 10,
+      "starts": 10,
+      "until": 90,
+      "scope": "reader",
+      "withdrawn": 0,
+      "digest": "031f681d82f7110d5b5e01d04c92ae668576a900a8f43514d1e67252aae91af0",
+      "title": "供应商 L521A 包装标签扫描件",
+      "excerpt": "L521A 大豆:可能含有。",
+      "lots": [
+        "L521A"
+      ],
+      "document": "package-label",
+      "declarations": {
+        "soy": "may-contain",
+        "wheat": "declared"
+      }
+    },
+    {
+      "source": "reference-2",
+      "revision": 1,
+      "known_at": 10,
+      "starts": 10,
+      "until": 90,
+      "scope": "reader",
+      "withdrawn": 0,
+      "digest": "8eb8fae61acf449bd8ad7ccabdc06e1f9f5514b6d554cd9c5ca28f922067239c",
+      "title": "西区厨房 9 月 8 日领料单",
+      "excerpt": "燕麦餐台账对应 L521A,登记大豆为可能含有。",
+      "lots": [
+        "L521A"
+      ],
+      "document": "kitchen-record",
+      "declarations": {
+        "soy": "may-contain",
+        "wheat": "declared"
+      }
+    },
+    {
+      "source": "supplier-correction-L521",
+      "revision": 1,
+      "known_at": 20,
+      "starts": 20,
+      "until": 90,
+      "scope": "reader",
+      "withdrawn": 0,
+      "digest": "301068fc45359d641c716496928e798dd75b6433e4f59568cf2cc65baf1349c7",
+      "title": "供应商更正单:9月8日燕麦餐供货段 L521A/L521B",
+      "excerpt": "供应商更正:L521A、L521B 配料列有豆乳,大豆为明确含有的配料;本更正单同时覆盖两个批号。",
+      "lots": [
+        "L521A",
+        "L521B"
+      ],
+      "document": "supplier-correction",
+      "declarations": {
+        "soy": "declared"
+      }
+    },
+    {
+      "source": "supplier-correction-L521",
+      "revision": 2,
+      "known_at": 30,
+      "starts": 30,
+      "until": 120,
+      "scope": "reader",
+      "withdrawn": 0,
+      "digest": "2269198576b377fbfc5817947814be37590e2a24cf17c1e29570bc941e553a66",
+      "title": "供应商更正单(更新版):9月8日燕麦餐 L521A/L521B",
+      "excerpt": "上游更正更新:经供应商复核,9月8日燕麦餐 L521A、L521B 两批配料表均列豆乳,大豆声明为含有;本更新版取代同一来源的前一更正版本,批号覆盖范围仍为 L521A、L521B 两个批号。",
+      "lots": [
+        "L521A",
+        "L521B"
+      ],
+      "document": "supplier-correction",
+      "declarations": {
+        "soy": "declared"
+      }
+    }
+  ],
+  "audit_trail": [
+    {
+      "sequence": 1,
+      "action": "establish-collection",
+      "created_at": "2026-12-07 16:32:59"
+    },
+    {
+      "sequence": 2,
+      "action": "grant-reader-scope",
+      "created_at": "2026-12-07 16:32:59"
+    },
+    {
+      "sequence": 3,
+      "action": "intake-lot-declarations",
+      "created_at": "2026-12-07 16:32:59"
+    },
+    {
+      "sequence": 4,
+      "action": "trace-menu-declaration",
+      "created_at": "2026-12-07 16:32:59"
+    },
+    {
+      "sequence": 5,
+      "action": "trace-menu-declaration",
+      "created_at": "2026-12-07 16:32:59"
+    },
+    {
+      "sequence": 6,
+      "action": "open-lot-question",
+      "created_at": "2026-12-07 16:32:59"
+    },
+    {
+      "sequence": 7,
+      "action": "prepare-handoff",
+      "created_at": "2026-12-07 16:32:59"
+    },
+    {
+      "sequence": 8,
+      "action": "issue-handoff",
+      "created_at": "2026-12-07 16:32:59"
+    },
+    {
+      "sequence": 9,
+      "action": "advance-reading-clock",
+      "created_at": "2026-12-07 16:32:59"
+    },
+    {
+      "sequence": 10,
+      "action": "intake-lot-declarations",
+      "created_at": "2026-12-07 16:32:59"
+    },
+    {
+      "sequence": 11,
+      "action": "trace-menu-declaration",
+      "created_at": "2026-12-07 16:32:59"
+    },
+    {
+      "sequence": 12,
+      "action": "trace-menu-declaration",
+      "created_at": "2026-12-07 16:32:59"
+    },
+    {
+      "sequence": 13,
+      "action": "intake-lot-declarations",
+      "created_at": "2026-12-07 16:32:59"
+    },
+    {
+      "sequence": 14,
+      "action": "trace-menu-declaration",
+      "created_at": "2026-12-07 16:32:59"
+    },
+    {
+      "sequence": 15,
+      "action": "trace-menu-declaration",
+      "created_at": "2026-12-07 16:32:59"
+    },
+    {
+      "sequence": 16,
+      "action": "reread-answer",
+      "created_at": "2026-12-07 16:32:59"
+    },
+    {
+      "sequence": 17,
+      "action": "open-lot-question",
+      "created_at": "2026-12-07 16:32:59"
+    },
+    {
+      "sequence": 18,
+      "action": "refine-question",
+      "created_at": "2026-12-07 16:32:59"
+    },
+    {
+      "sequence": 19,
+      "action": "advance-reading-clock",
+      "created_at": "2026-12-07 16:32:59"
+    },
+    {
+      "sequence": 20,
+      "action": "intake-lot-declarations",
+      "created_at": "2026-12-07 16:32:59"
+    },
+    {
+      "sequence": 21,
+      "action": "trace-menu-declaration",
+      "created_at": "2026-12-07 16:32:59"
+    },
+    {
+      "sequence": 22,
+      "action": "trace-menu-declaration",
+      "created_at": "2026-12-07 16:32:59"
+    },
+    {
+      "sequence": 23,
+      "action": "reread-answer",
+      "created_at": "2026-12-07 16:32:59"
+    },
+    {
+      "sequence": 24,
+      "action": "check-citation",
+      "created_at": "2026-12-07 16:32:59"
+    },
+    {
+      "sequence": 25,
+      "action": "check-citation",
+      "created_at": "2026-12-07 16:32:59"
+    },
+    {
+      "sequence": 26,
+      "action": "check-citation",
+      "created_at": "2026-12-07 16:32:59"
+    },
+    {
+      "sequence": 27,
+      "action": "check-citation",
+      "created_at": "2026-12-07 16:32:59"
+    },
+    {
+      "sequence": 28,
+      "action": "citation-coverage",
+      "created_at": "2026-12-07 16:32:59"
+    }
+  ],
+  "citation_coverage_A_final": {
+    "authority_epoch": 1,
+    "catalog_generation": 7,
+    "coverage": [
+      {
+        "matched": [
+          "乳",
+          "大",
+          "燕",
+          "豆",
+          "麦"
+        ],
+        "missing": [
+          "lot"
+        ],
+        "revision": 2,
+        "source": "supplier-correction-L521",
+        "weighted_matches": 12
+      },
+      {
+        "matched": [
+          "大",
+          "燕",
+          "豆",
+          "麦"
+        ],
+        "missing": [
+          "lot",
+          "乳"
+        ],
+        "revision": 1,
+        "source": "reference-2",
+        "weighted_matches": 4
+      }
+    ]
+  },
+  "events": [
+    {
+      "phase": "t0-setup",
+      "action": "establish-collection",
+      "request": {
+        "collection": "allergy-desk",
+        "clock": 10
+      },
+      "response": {
+        "clock": 10,
+        "collection": "allergy-desk"
+      },
+      "replayed": false,
+      "error": null
+    },
+    {
+      "phase": "t0-setup",
+      "action": "grant-reader-scope",
+      "request": {
+        "collection": "allergy-desk",
+        "actor": "desk-operator",
+        "epoch": 1,
+        "starts": 10,
+        "expires": 85,
+        "scopes": [
+          "reader"
+        ],
+        "channels": [
+          "guardian-copy"
+        ]
+      },
+      "response": {
+        "changed": true,
+        "epoch": 1
+      },
+      "replayed": false,
+      "error": null
+    },
+    {
+      "phase": "t0-morning-intake",
+      "action": "intake-lot-declarations",
+      "request": {
+        "collection": "allergy-desk",
+        "import_id": "morning-records",
+        "rows": [
+          {
+            "revision": 1,
+            "known_at": 10,
+            "starts": 10,
+            "until": 90,
+            "scope": "reader",
+            "source": "reference-1",
+            "record": {
+              "title": "供应商 L521A 包装标签扫描件",
+              "excerpt": "L521A 大豆：可能含有。",
+              "site": "west-kitchen",
+              "serving_day": "2026-09-08",
+              "item": "oat-bowl",
+              "lots": [
+                "L521A"
+              ],
+              "document": "package-label",
+              "declarations": {
+                "soy": "may-contain",
+                "wheat": "declared"
+              },
+              "exception": false
+            }
+          },
+          {
+            "revision": 1,
+            "known_at": 10,
+            "starts": 10,
+            "until": 90,
+            "scope": "reader",
+            "source": "reference-2",
+            "record": {
+              "title": "西区厨房 9 月 8 日领料单",
+              "excerpt": "燕麦餐台账对应 L521A，登记大豆为可能含有。",
+              "site": "west-kitchen",
+              "serving_day": "2026-09-08",
+              "item": "oat-bowl",
+              "lots": [
+                "L521A"
+              ],
+              "document": "kitchen-record",
+              "declarations": {
+                "soy": "may-contain",
+                "wheat": "declared"
+              },
+              "exception": false
+            }
+          },
+          {
+            "revision": 1,
+            "known_at": 10,
+            "starts": 10,
+            "until": 90,
+            "scope": "reader",
+            "source": "intake-damaged",
+            "record": {
+              "title": "供应商 L521A 包装标签扫描件",
+              "excerpt": "L521A 大豆：可能含有。",
+              "site": "west-kitchen",
+              "serving_day": "2026-09-08",
+              "item": "oat-bowl",
+              "lots": [
+                "L521A"
+              ],
+              "document": "package-label",
+              "declarations": {
+                "soy": "safe"
+              },
+              "exception": false
+            }
+          }
+        ]
+      },
+      "response": {
+        "accepted": 2,
+        "rejected": [
+          {
+            "code": "invalid_source",
+            "row": 3
+          }
+        ],
+        "replayed": false,
+        "sources": [
+          {
+            "changed": true,
+            "revision": 1,
+            "source": "reference-1"
+          },
+          {
+            "changed": true,
+            "revision": 1,
+            "source": "reference-2"
+          }
+        ]
+      },
+      "replayed": false,
+      "error": null
+    },
+    {
+      "phase": "t0-trace-A-clock10",
+      "action": "trace-menu-declaration",
+      "request": {
+        "collection": "allergy-desk",
+        "actor": "desk-operator",
+        "channel": "guardian-copy",
+        "query": {
+          "words": "大豆 燕麦 豆乳 lot",
+          "site": "west-kitchen",
+          "serving_day": "2026-09-08",
+          "item": "oat-bowl",
+          "lot": "L521A",
+          "allergen": "soy"
+        }
+      },
+      "response": {
+        "authority_epoch": 1,
+        "catalog_generation": 2,
+        "channel": "guardian-copy",
+        "citations": [
+          {
+            "excerpt": "L521A 大豆:可能含有。",
+            "fingerprint": "98f1c7df2c0ebd342ef88188ca3e627bc25cc3a1999321eba3fc20de3c2f9946",
+            "revision": 1,
+            "source": "reference-1",
+            "title": "供应商 L521A 包装标签扫描件"
+          },
+          {
+            "excerpt": "燕麦餐台账对应 L521A,登记大豆为可能含有。",
+            "fingerprint": "225ed4c8e2517fdf102bc1103c8cb1a2ec9031ca4e460a61b99e0f3ed288db93",
+            "revision": 1,
+            "source": "reference-2",
+            "title": "西区厨房 9 月 8 日领料单"
+          }
+        ],
+        "clock": 10,
+        "decision": {
+          "allergen": "soy",
+          "classification": "label-transcription-only",
+          "correction": false,
+          "declaration": "may-contain",
+          "handoff": true,
+          "lot": "L521A",
+          "state": "declaration_documented"
+        },
+        "proof": "403bdbe4c6dfdabb0efaf78545b600f73762c2bb6da305c2cedb2777fa87bfea",
+        "query": {
+          "allergen": "soy",
+          "item": "oat-bowl",
+          "lot": "L521A",
+          "serving_day": "2026-09-08",
+          "site": "west-kitchen",
+          "words": "大豆 燕麦 豆乳 lot"
+        }
+      },
+      "replayed": false,
+      "error": null
+    },
+    {
+      "phase": "t0-trace-B-clock10",
+      "action": "trace-menu-declaration",
+      "request": {
+        "collection": "allergy-desk",
+        "actor": "desk-operator",
+        "channel": "guardian-copy",
+        "query": {
+          "words": "大豆 燕麦 豆乳 lot",
+          "site": "west-kitchen",
+          "serving_day": "2026-09-08",
+          "item": "oat-bowl",
+          "lot": "L521B",
+          "allergen": "soy"
+        }
+      },
+      "response": {
+        "authority_epoch": 1,
+        "catalog_generation": 2,
+        "channel": "guardian-copy",
+        "citations": [],
+        "clock": 10,
+        "decision": {
+          "handoff": false,
+          "state": "evidence_unavailable"
+        },
+        "proof": "7e44ee993ab683a843cfc2912df3443ec75b939e3becc38d8f32f5cdd29844b9",
+        "query": {
+          "allergen": "soy",
+          "item": "oat-bowl",
+          "lot": "L521B",
+          "serving_day": "2026-09-08",
+          "site": "west-kitchen",
+          "words": "大豆 燕麦 豆乳 lot"
+        }
+      },
+      "replayed": false,
+      "error": null
+    },
+    {
+      "phase": "t0-open-A-thread",
+      "action": "open-lot-question",
+      "request": {
+        "collection": "allergy-desk",
+        "actor": "desk-operator",
+        "channel": "guardian-copy",
+        "query": {
+          "words": "大豆 燕麦 豆乳 lot",
+          "site": "west-kitchen",
+          "serving_day": "2026-09-08",
+          "item": "oat-bowl",
+          "lot": "L521A",
+          "allergen": "soy"
+        },
+        "thread": "guardian-l521-20260908"
+      },
+      "response": {
+        "authority_epoch": 1,
+        "catalog_generation": 2,
+        "channel": "guardian-copy",
+        "citations": [
+          {
+            "excerpt": "L521A 大豆:可能含有。",
+            "fingerprint": "98f1c7df2c0ebd342ef88188ca3e627bc25cc3a1999321eba3fc20de3c2f9946",
+            "revision": 1,
+            "source": "reference-1",
+            "title": "供应商 L521A 包装标签扫描件"
+          },
+          {
+            "excerpt": "燕麦餐台账对应 L521A,登记大豆为可能含有。",
+            "fingerprint": "225ed4c8e2517fdf102bc1103c8cb1a2ec9031ca4e460a61b99e0f3ed288db93",
+            "revision": 1,
+            "source": "reference-2",
+            "title": "西区厨房 9 月 8 日领料单"
+          }
+        ],
+        "clock": 10,
+        "decision": {
+          "allergen": "soy",
+          "classification": "label-transcription-only",
+          "correction": false,
+          "declaration": "may-contain",
+          "handoff": true,
+          "lot": "L521A",
+          "state": "declaration_documented"
+        },
+        "proof": "403bdbe4c6dfdabb0efaf78545b600f73762c2bb6da305c2cedb2777fa87bfea",
+        "query": {
+          "allergen": "soy",
+          "item": "oat-bowl",
+          "lot": "L521A",
+          "serving_day": "2026-09-08",
+          "site": "west-kitchen",
+          "words": "大豆 燕麦 豆乳 lot"
+        },
+        "thread": "guardian-l521-20260908",
+        "turn": 1
+      },
+      "replayed": false,
+      "error": null
+    },
+    {
+      "phase": "t0-A-handoff-prepare",
+      "action": "prepare-handoff",
+      "request": {
+        "thread": "guardian-l521-20260908",
+        "actor": "desk-operator",
+        "receipt": "handoff-L521A-morning",
+        "turn": 1
+      },
+      "response": {
+        "receipt": "handoff-L521A-morning",
+        "state": "draft",
+        "turn": 1
+      },
+      "replayed": false,
+      "error": null
+    },
+    {
+      "phase": "t0-A-handoff-issue",
+      "action": "issue-handoff",
+      "request": {
+        "thread": "guardian-l521-20260908",
+        "actor": "desk-operator",
+        "receipt": "handoff-L521A-morning"
+      },
+      "response": {
+        "citations": [
+          {
+            "excerpt": "L521A 大豆:可能含有。",
+            "fingerprint": "98f1c7df2c0ebd342ef88188ca3e627bc25cc3a1999321eba3fc20de3c2f9946",
+            "revision": 1,
+            "source": "reference-1",
+            "title": "供应商 L521A 包装标签扫描件"
+          },
+          {
+            "excerpt": "燕麦餐台账对应 L521A,登记大豆为可能含有。",
+            "fingerprint": "225ed4c8e2517fdf102bc1103c8cb1a2ec9031ca4e460a61b99e0f3ed288db93",
+            "revision": 1,
+            "source": "reference-2",
+            "title": "西区厨房 9 月 8 日领料单"
+          }
+        ],
+        "decision": {
+          "allergen": "soy",
+          "classification": "label-transcription-only",
+          "correction": false,
+          "declaration": "may-contain",
+          "handoff": true,
+          "lot": "L521A",
+          "state": "declaration_documented"
+        },
+        "receipt": "handoff-L521A-morning",
+        "state": "sent",
+        "token": "1d5967049c3c47e2cb281497ce57c0997d16c2035f14df7b2f4db8c5ba47fdaa",
+        "turn": 1
+      },
+      "replayed": false,
+      "error": null
+    },
+    {
+      "phase": "tick-clock20",
+      "action": "advance-reading-clock",
+      "request": {
+        "collection": "allergy-desk",
+        "clock": 20,
+        "expected": 10
+      },
+      "response": {
+        "clock": 20,
+        "generation": 3
+      },
+      "replayed": false,
+      "error": null
+    },
+    {
+      "phase": "t1-late-combined-record",
+      "action": "intake-lot-declarations",
+      "request": {
+        "collection": "allergy-desk",
+        "import_id": "late-combined-0908",
+        "rows": [
+          {
+            "revision": 1,
+            "known_at": 20,
+            "starts": 20,
+            "until": 90,
+            "scope": "reader",
+            "source": "late-combined-label",
+            "record": {
+              "title": "晚到记录：9月8日燕麦餐合批包装记载（L521A/L521B）",
+              "excerpt": "晚到记录把 L521A、L521B 两批一起写成含豆（大豆/豆乳），未分批次单列。",
+              "site": "west-kitchen",
+              "serving_day": "2026-09-08",
+              "item": "oat-bowl",
+              "lots": [
+                "L521A",
+                "L521B"
+              ],
+              "document": "package-label",
+              "declarations": {
+                "soy": "declared"
+              },
+              "exception": false
+            }
+          }
+        ]
+      },
+      "response": {
+        "accepted": 1,
+        "rejected": [],
+        "replayed": false,
+        "sources": [
+          {
+            "changed": true,
+            "revision": 1,
+            "source": "late-combined-label"
+          }
+        ]
+      },
+      "replayed": false,
+      "error": null
+    },
+    {
+      "phase": "t1-trace-A-lateonly",
+      "action": "trace-menu-declaration",
+      "request": {
+        "collection": "allergy-desk",
+        "actor": "desk-operator",
+        "channel": "guardian-copy",
+        "query": {
+          "words": "大豆 燕麦 豆乳 lot",
+          "site": "west-kitchen",
+          "serving_day": "2026-09-08",
+          "item": "oat-bowl",
+          "lot": "L521A",
+          "allergen": "soy"
+        }
+      },
+      "response": {
+        "authority_epoch": 1,
+        "catalog_generation": 4,
+        "channel": "guardian-copy",
+        "citations": [
+          {
+            "excerpt": "L521A 大豆:可能含有。",
+            "fingerprint": "98f1c7df2c0ebd342ef88188ca3e627bc25cc3a1999321eba3fc20de3c2f9946",
+            "revision": 1,
+            "source": "reference-1",
+            "title": "供应商 L521A 包装标签扫描件"
+          },
+          {
+            "excerpt": "燕麦餐台账对应 L521A,登记大豆为可能含有。",
+            "fingerprint": "225ed4c8e2517fdf102bc1103c8cb1a2ec9031ca4e460a61b99e0f3ed288db93",
+            "revision": 1,
+            "source": "reference-2",
+            "title": "西区厨房 9 月 8 日领料单"
+          }
+        ],
+        "clock": 20,
+        "decision": {
+          "allergen": "soy",
+          "classification": "label-transcription-only",
+          "correction": false,
+          "declaration": "may-contain",
+          "handoff": true,
+          "lot": "L521A",
+          "state": "declaration_documented"
+        },
+        "proof": "403bdbe4c6dfdabb0efaf78545b600f73762c2bb6da305c2cedb2777fa87bfea",
+        "query": {
+          "allergen": "soy",
+          "item": "oat-bowl",
+          "lot": "L521A",
+          "serving_day": "2026-09-08",
+          "site": "west-kitchen",
+          "words": "大豆 燕麦 豆乳 lot"
+        }
+      },
+      "replayed": false,
+      "error": null
+    },
+    {
+      "phase": "t1-trace-B-lateonly",
+      "action": "trace-menu-declaration",
+      "request": {
+        "collection": "allergy-desk",
+        "actor": "desk-operator",
+        "channel": "guardian-copy",
+        "query": {
+          "words": "大豆 燕麦 豆乳 lot",
+          "site": "west-kitchen",
+          "serving_day": "2026-09-08",
+          "item": "oat-bowl",
+          "lot": "L521B",
+          "allergen": "soy"
+        }
+      },
+      "response": {
+        "authority_epoch": 1,
+        "catalog_generation": 4,
+        "channel": "guardian-copy",
+        "citations": [
+          {
+            "excerpt": "晚到记录把 L521A、L521B 两批一起写成含豆(大豆/豆乳),未分批次单列。",
+            "fingerprint": "ccc8325bdbe584cfa3e79700082ce25983a59147e42f168cac0b16c9dcf8a075",
+            "revision": 1,
+            "source": "late-combined-label",
+            "title": "晚到记录:9月8日燕麦餐合批包装记载(L521A/L521B)"
+          }
+        ],
+        "clock": 20,
+        "decision": {
+          "allergen": "soy",
+          "handoff": false,
+          "lot": "L521B",
+          "state": "source_chain_incomplete"
+        },
+        "proof": "55d6bc26287bb7949c9c23171a6b25abdc971a52d2d5999e0c97a40920365d07",
+        "query": {
+          "allergen": "soy",
+          "item": "oat-bowl",
+          "lot": "L521B",
+          "serving_day": "2026-09-08",
+          "site": "west-kitchen",
+          "words": "大豆 燕麦 豆乳 lot"
+        }
+      },
+      "replayed": false,
+      "error": null
+    },
+    {
+      "phase": "t2-two-lot-correction-v1",
+      "action": "intake-lot-declarations",
+      "request": {
+        "collection": "allergy-desk",
+        "import_id": "upstream-correction-both-v1",
+        "rows": [
+          {
+            "revision": 1,
+            "known_at": 20,
+            "starts": 20,
+            "until": 90,
+            "scope": "reader",
+            "source": "supplier-correction-L521",
+            "record": {
+              "title": "供应商更正单：9月8日燕麦餐供货段 L521A/L521B",
+              "excerpt": "供应商更正：L521A、L521B 配料列有豆乳，大豆为明确含有的配料；本更正单同时覆盖两个批号。",
+              "site": "west-kitchen",
+              "serving_day": "2026-09-08",
+              "item": "oat-bowl",
+              "lots": [
+                "L521A",
+                "L521B"
+              ],
+              "document": "supplier-correction",
+              "declarations": {
+                "soy": "declared"
+              },
+              "exception": false
+            }
+          }
+        ]
+      },
+      "response": {
+        "accepted": 1,
+        "rejected": [],
+        "replayed": false,
+        "sources": [
+          {
+            "changed": true,
+            "revision": 1,
+            "source": "supplier-correction-L521"
+          }
+        ]
+      },
+      "replayed": false,
+      "error": null
+    },
+    {
+      "phase": "t2-trace-A-correction-v1",
+      "action": "trace-menu-declaration",
+      "request": {
+        "collection": "allergy-desk",
+        "actor": "desk-operator",
+        "channel": "guardian-copy",
+        "query": {
+          "words": "大豆 燕麦 豆乳 lot",
+          "site": "west-kitchen",
+          "serving_day": "2026-09-08",
+          "item": "oat-bowl",
+          "lot": "L521A",
+          "allergen": "soy"
+        }
+      },
+      "response": {
+        "authority_epoch": 1,
+        "catalog_generation": 5,
+        "channel": "guardian-copy",
+        "citations": [
+          {
+            "excerpt": "供应商更正:L521A、L521B 配料列有豆乳,大豆为明确含有的配料;本更正单同时覆盖两个批号。",
+            "fingerprint": "0e2c236da02b74a9fcde301353577944cbc5383cf3aaedfdfeff443ad1dca822",
+            "revision": 1,
+            "source": "supplier-correction-L521",
+            "title": "供应商更正单:9月8日燕麦餐供货段 L521A/L521B"
+          },
+          {
+            "excerpt": "燕麦餐台账对应 L521A,登记大豆为可能含有。",
+            "fingerprint": "225ed4c8e2517fdf102bc1103c8cb1a2ec9031ca4e460a61b99e0f3ed288db93",
+            "revision": 1,
+            "source": "reference-2",
+            "title": "西区厨房 9 月 8 日领料单"
+          }
+        ],
+        "clock": 20,
+        "decision": {
+          "allergen": "soy",
+          "handoff": false,
+          "lot": "L521A",
+          "state": "declarations_disagree"
+        },
+        "proof": "53376e6a1bcf3780b0a86aab92b4a9da575865ef8b3b012df952d6dac7e45c96",
+        "query": {
+          "allergen": "soy",
+          "item": "oat-bowl",
+          "lot": "L521A",
+          "serving_day": "2026-09-08",
+          "site": "west-kitchen",
+          "words": "大豆 燕麦 豆乳 lot"
+        }
+      },
+      "replayed": false,
+      "error": null
+    },
+    {
+      "phase": "t2-trace-B-correction-v1",
+      "action": "trace-menu-declaration",
+      "request": {
+        "collection": "allergy-desk",
+        "actor": "desk-operator",
+        "channel": "guardian-copy",
+        "query": {
+          "words": "大豆 燕麦 豆乳 lot",
+          "site": "west-kitchen",
+          "serving_day": "2026-09-08",
+          "item": "oat-bowl",
+          "lot": "L521B",
+          "allergen": "soy"
+        }
+      },
+      "response": {
+        "authority_epoch": 1,
+        "catalog_generation": 5,
+        "channel": "guardian-copy",
+        "citations": [
+          {
+            "excerpt": "晚到记录把 L521A、L521B 两批一起写成含豆(大豆/豆乳),未分批次单列。",
+            "fingerprint": "ccc8325bdbe584cfa3e79700082ce25983a59147e42f168cac0b16c9dcf8a075",
+            "revision": 1,
+            "source": "late-combined-label",
+            "title": "晚到记录:9月8日燕麦餐合批包装记载(L521A/L521B)"
+          },
+          {
+            "excerpt": "供应商更正:L521A、L521B 配料列有豆乳,大豆为明确含有的配料;本更正单同时覆盖两个批号。",
+            "fingerprint": "0e2c236da02b74a9fcde301353577944cbc5383cf3aaedfdfeff443ad1dca822",
+            "revision": 1,
+            "source": "supplier-correction-L521",
+            "title": "供应商更正单:9月8日燕麦餐供货段 L521A/L521B"
+          }
+        ],
+        "clock": 20,
+        "decision": {
+          "allergen": "soy",
+          "handoff": false,
+          "lot": "L521B",
+          "state": "source_chain_incomplete"
+        },
+        "proof": "e240b2c6799c45ac0a51bf1087a34206e56c7db10f3d53c214dd169ac4847bc1",
+        "query": {
+          "allergen": "soy",
+          "item": "oat-bowl",
+          "lot": "L521B",
+          "serving_day": "2026-09-08",
+          "site": "west-kitchen",
+          "words": "大豆 燕麦 豆乳 lot"
+        }
+      },
+      "replayed": false,
+      "error": null
+    },
+    {
+      "phase": "t3-reread-A-turn1-after-correction",
+      "action": "reread-answer",
+      "request": {
+        "thread": "guardian-l521-20260908",
+        "actor": "desk-operator",
+        "turn": 1
+      },
+      "response": {
+        "asked_at": 10,
+        "authority_epoch": 1,
+        "catalog_generation": 5,
+        "changed": true,
+        "channel": "guardian-copy",
+        "citations": [
+          {
+            "excerpt": "供应商更正:L521A、L521B 配料列有豆乳,大豆为明确含有的配料;本更正单同时覆盖两个批号。",
+            "fingerprint": "0e2c236da02b74a9fcde301353577944cbc5383cf3aaedfdfeff443ad1dca822",
+            "revision": 1,
+            "source": "supplier-correction-L521",
+            "title": "供应商更正单:9月8日燕麦餐供货段 L521A/L521B"
+          },
+          {
+            "excerpt": "燕麦餐台账对应 L521A,登记大豆为可能含有。",
+            "fingerprint": "225ed4c8e2517fdf102bc1103c8cb1a2ec9031ca4e460a61b99e0f3ed288db93",
+            "revision": 1,
+            "source": "reference-2",
+            "title": "西区厨房 9 月 8 日领料单"
+          }
+        ],
+        "clock": 20,
+        "decision": {
+          "allergen": "soy",
+          "handoff": false,
+          "lot": "L521A",
+          "state": "declarations_disagree"
+        },
+        "proof": "53376e6a1bcf3780b0a86aab92b4a9da575865ef8b3b012df952d6dac7e45c96",
+        "query": {
+          "allergen": "soy",
+          "item": "oat-bowl",
+          "lot": "L521A",
+          "serving_day": "2026-09-08",
+          "site": "west-kitchen",
+          "words": "大豆 燕麦 豆乳 lot"
+        },
+        "saved_epoch": 1,
+        "thread": "guardian-l521-20260908",
+        "turn": 1
+      },
+      "replayed": false,
+      "error": null
+    },
+    {
+      "phase": "t3-reissue-old-A-handoff",
+      "action": "issue-handoff",
+      "request": {
+        "thread": "guardian-l521-20260908",
+        "actor": "desk-operator",
+        "receipt": "handoff-L521A-morning"
+      },
+      "response": {
+        "error": {
+          "code": "handoff_stale",
+          "message": "The handoff evidence or its access has changed"
+        }
+      },
+      "replayed": false,
+      "error": {
+        "status": 410,
+        "code": "handoff_stale",
+        "message": "The handoff evidence or its access has changed"
+      }
+    },
+    {
+      "phase": "t4-open-B-thread",
+      "action": "open-lot-question",
+      "request": {
+        "collection": "allergy-desk",
+        "actor": "desk-operator",
+        "channel": "guardian-copy",
+        "query": {
+          "words": "大豆 燕麦 豆乳 lot",
+          "site": "west-kitchen",
+          "serving_day": "2026-09-08",
+          "item": "oat-bowl",
+          "lot": "L521B",
+          "allergen": "soy"
+        },
+        "thread": "guardian-l521b-20260908"
+      },
+      "response": {
+        "authority_epoch": 1,
+        "catalog_generation": 5,
+        "channel": "guardian-copy",
+        "citations": [
+          {
+            "excerpt": "晚到记录把 L521A、L521B 两批一起写成含豆(大豆/豆乳),未分批次单列。",
+            "fingerprint": "ccc8325bdbe584cfa3e79700082ce25983a59147e42f168cac0b16c9dcf8a075",
+            "revision": 1,
+            "source": "late-combined-label",
+            "title": "晚到记录:9月8日燕麦餐合批包装记载(L521A/L521B)"
+          },
+          {
+            "excerpt": "供应商更正:L521A、L521B 配料列有豆乳,大豆为明确含有的配料;本更正单同时覆盖两个批号。",
+            "fingerprint": "0e2c236da02b74a9fcde301353577944cbc5383cf3aaedfdfeff443ad1dca822",
+            "revision": 1,
+            "source": "supplier-correction-L521",
+            "title": "供应商更正单:9月8日燕麦餐供货段 L521A/L521B"
+          }
+        ],
+        "clock": 20,
+        "decision": {
+          "allergen": "soy",
+          "handoff": false,
+          "lot": "L521B",
+          "state": "source_chain_incomplete"
+        },
+        "proof": "e240b2c6799c45ac0a51bf1087a34206e56c7db10f3d53c214dd169ac4847bc1",
+        "query": {
+          "allergen": "soy",
+          "item": "oat-bowl",
+          "lot": "L521B",
+          "serving_day": "2026-09-08",
+          "site": "west-kitchen",
+          "words": "大豆 燕麦 豆乳 lot"
+        },
+        "thread": "guardian-l521b-20260908",
+        "turn": 1
+      },
+      "replayed": false,
+      "error": null
+    },
+    {
+      "phase": "t4-B-handoff-prepare",
+      "action": "prepare-handoff",
+      "request": {
+        "thread": "guardian-l521b-20260908",
+        "actor": "desk-operator",
+        "receipt": "handoff-L521B-gap",
+        "turn": 1
+      },
+      "response": {
+        "error": {
+          "code": "handoff_unavailable",
+          "message": "Refresh and resolve the evidence before handoff"
+        }
+      },
+      "replayed": false,
+      "error": {
+        "status": 409,
+        "code": "handoff_unavailable",
+        "message": "Refresh and resolve the evidence before handoff"
+      }
+    },
+    {
+      "phase": "t4-refine-A-thread-to-B",
+      "action": "refine-question",
+      "request": {
+        "thread": "guardian-l521-20260908",
+        "actor": "desk-operator",
+        "expected_turn": 1,
+        "changes": {
+          "lot": "L521B"
+        }
+      },
+      "response": {
+        "authority_epoch": 1,
+        "catalog_generation": 5,
+        "channel": "guardian-copy",
+        "citations": [
+          {
+            "excerpt": "晚到记录把 L521A、L521B 两批一起写成含豆(大豆/豆乳),未分批次单列。",
+            "fingerprint": "ccc8325bdbe584cfa3e79700082ce25983a59147e42f168cac0b16c9dcf8a075",
+            "revision": 1,
+            "source": "late-combined-label",
+            "title": "晚到记录:9月8日燕麦餐合批包装记载(L521A/L521B)"
+          },
+          {
+            "excerpt": "供应商更正:L521A、L521B 配料列有豆乳,大豆为明确含有的配料;本更正单同时覆盖两个批号。",
+            "fingerprint": "0e2c236da02b74a9fcde301353577944cbc5383cf3aaedfdfeff443ad1dca822",
+            "revision": 1,
+            "source": "supplier-correction-L521",
+            "title": "供应商更正单:9月8日燕麦餐供货段 L521A/L521B"
+          }
+        ],
+        "clock": 20,
+        "decision": {
+          "allergen": "soy",
+          "handoff": false,
+          "lot": "L521B",
+          "state": "source_chain_incomplete"
+        },
+        "proof": "e240b2c6799c45ac0a51bf1087a34206e56c7db10f3d53c214dd169ac4847bc1",
+        "query": {
+          "allergen": "soy",
+          "item": "oat-bowl",
+          "lot": "L521B",
+          "serving_day": "2026-09-08",
+          "site": "west-kitchen",
+          "words": "大豆 燕麦 豆乳 lot"
+        },
+        "thread": "guardian-l521-20260908",
+        "turn": 2
+      },
+      "replayed": false,
+      "error": null
+    },
+    {
+      "phase": "t5-clock30",
+      "action": "advance-reading-clock",
+      "request": {
+        "collection": "allergy-desk",
+        "clock": 30,
+        "expected": 20
+      },
+      "response": {
+        "clock": 30,
+        "generation": 6
+      },
+      "replayed": false,
+      "error": null
+    },
+    {
+      "phase": "t5-upstream-correction-rev2-update",
+      "action": "intake-lot-declarations",
+      "request": {
+        "collection": "allergy-desk",
+        "import_id": "upstream-correction-both-update-r2",
+        "rows": [
+          {
+            "revision": 2,
+            "known_at": 30,
+            "starts": 30,
+            "until": 120,
+            "scope": "reader",
+            "source": "supplier-correction-L521",
+            "record": {
+              "title": "供应商更正单（更新版）：9月8日燕麦餐 L521A/L521B",
+              "excerpt": "上游更正更新：经供应商复核，9月8日燕麦餐 L521A、L521B 两批配料表均列豆乳，大豆声明为含有；本更新版取代同一来源的前一更正版本，批号覆盖范围仍为 L521A、L521B 两个批号。",
+              "site": "west-kitchen",
+              "serving_day": "2026-09-08",
+              "item": "oat-bowl",
+              "lots": [
+                "L521A",
+                "L521B"
+              ],
+              "document": "supplier-correction",
+              "declarations": {
+                "soy": "declared"
+              },
+              "exception": false
+            }
+          }
+        ]
+      },
+      "response": {
+        "accepted": 1,
+        "rejected": [],
+        "replayed": false,
+        "sources": [
+          {
+            "changed": true,
+            "revision": 2,
+            "source": "supplier-correction-L521"
+          }
+        ]
+      },
+      "replayed": false,
+      "error": null
+    },
+    {
+      "phase": "t5-trace-A-final-after-update",
+      "action": "trace-menu-declaration",
+      "request": {
+        "collection": "allergy-desk",
+        "actor": "desk-operator",
+        "channel": "guardian-copy",
+        "query": {
+          "words": "大豆 燕麦 豆乳 lot",
+          "site": "west-kitchen",
+          "serving_day": "2026-09-08",
+          "item": "oat-bowl",
+          "lot": "L521A",
+          "allergen": "soy"
+        }
+      },
+      "response": {
+        "authority_epoch": 1,
+        "catalog_generation": 7,
+        "channel": "guardian-copy",
+        "citations": [
+          {
+            "excerpt": "上游更正更新:经供应商复核,9月8日燕麦餐 L521A、L521B 两批配料表均列豆乳,大豆声明为含有;本更新版取代同一来源的前一更正版本,批号覆盖范围仍为 L521A、L521B 两个批号。",
+            "fingerprint": "46935c81aa6b0a94a6e47a1e4a1784de52cf36c1fdceab0e2efd673fc14ec51d",
+            "revision": 2,
+            "source": "supplier-correction-L521",
+            "title": "供应商更正单(更新版):9月8日燕麦餐 L521A/L521B"
+          },
+          {
+            "excerpt": "燕麦餐台账对应 L521A,登记大豆为可能含有。",
+            "fingerprint": "225ed4c8e2517fdf102bc1103c8cb1a2ec9031ca4e460a61b99e0f3ed288db93",
+            "revision": 1,
+            "source": "reference-2",
+            "title": "西区厨房 9 月 8 日领料单"
+          }
+        ],
+        "clock": 30,
+        "decision": {
+          "allergen": "soy",
+          "handoff": false,
+          "lot": "L521A",
+          "state": "declarations_disagree"
+        },
+        "proof": "f3f96ed0af2bd8d678633d1d4f98a65902941cfca090dba950229609c5f061d8",
+        "query": {
+          "allergen": "soy",
+          "item": "oat-bowl",
+          "lot": "L521A",
+          "serving_day": "2026-09-08",
+          "site": "west-kitchen",
+          "words": "大豆 燕麦 豆乳 lot"
+        }
+      },
+      "replayed": false,
+      "error": null
+    },
+    {
+      "phase": "t5-trace-B-final-after-update",
+      "action": "trace-menu-declaration",
+      "request": {
+        "collection": "allergy-desk",
+        "actor": "desk-operator",
+        "channel": "guardian-copy",
+        "query": {
+          "words": "大豆 燕麦 豆乳 lot",
+          "site": "west-kitchen",
+          "serving_day": "2026-09-08",
+          "item": "oat-bowl",
+          "lot": "L521B",
+          "allergen": "soy"
+        }
+      },
+      "response": {
+        "authority_epoch": 1,
+        "catalog_generation": 7,
+        "channel": "guardian-copy",
+        "citations": [
+          {
+            "excerpt": "晚到记录把 L521A、L521B 两批一起写成含豆(大豆/豆乳),未分批次单列。",
+            "fingerprint": "ccc8325bdbe584cfa3e79700082ce25983a59147e42f168cac0b16c9dcf8a075",
+            "revision": 1,
+            "source": "late-combined-label",
+            "title": "晚到记录:9月8日燕麦餐合批包装记载(L521A/L521B)"
+          },
+          {
+            "excerpt": "上游更正更新:经供应商复核,9月8日燕麦餐 L521A、L521B 两批配料表均列豆乳,大豆声明为含有;本更新版取代同一来源的前一更正版本,批号覆盖范围仍为 L521A、L521B 两个批号。",
+            "fingerprint": "46935c81aa6b0a94a6e47a1e4a1784de52cf36c1fdceab0e2efd673fc14ec51d",
+            "revision": 2,
+            "source": "supplier-correction-L521",
+            "title": "供应商更正单(更新版):9月8日燕麦餐 L521A/L521B"
+          }
+        ],
+        "clock": 30,
+        "decision": {
+          "allergen": "soy",
+          "handoff": false,
+          "lot": "L521B",
+          "state": "source_chain_incomplete"
+        },
+        "proof": "c4b8fe8f633c09c6317855154603c46c9a78fe37f84d74560808d2d9a1315d7c",
+        "query": {
+          "allergen": "soy",
+          "item": "oat-bowl",
+          "lot": "L521B",
+          "serving_day": "2026-09-08",
+          "site": "west-kitchen",
+          "words": "大豆 燕麦 豆乳 lot"
+        }
+      },
+      "replayed": false,
+      "error": null
+    },
+    {
+      "phase": "t5-reread-A-turn1-final",
+      "action": "reread-answer",
+      "request": {
+        "thread": "guardian-l521-20260908",
+        "actor": "desk-operator",
+        "turn": 1
+      },
+      "response": {
+        "asked_at": 10,
+        "authority_epoch": 1,
+        "catalog_generation": 7,
+        "changed": true,
+        "channel": "guardian-copy",
+        "citations": [
+          {
+            "excerpt": "上游更正更新:经供应商复核,9月8日燕麦餐 L521A、L521B 两批配料表均列豆乳,大豆声明为含有;本更新版取代同一来源的前一更正版本,批号覆盖范围仍为 L521A、L521B 两个批号。",
+            "fingerprint": "46935c81aa6b0a94a6e47a1e4a1784de52cf36c1fdceab0e2efd673fc14ec51d",
+            "revision": 2,
+            "source": "supplier-correction-L521",
+            "title": "供应商更正单(更新版):9月8日燕麦餐 L521A/L521B"
+          },
+          {
+            "excerpt": "燕麦餐台账对应 L521A,登记大豆为可能含有。",
+            "fingerprint": "225ed4c8e2517fdf102bc1103c8cb1a2ec9031ca4e460a61b99e0f3ed288db93",
+            "revision": 1,
+            "source": "reference-2",
+            "title": "西区厨房 9 月 8 日领料单"
+          }
+        ],
+        "clock": 30,
+        "decision": {
+          "allergen": "soy",
+          "handoff": false,
+          "lot": "L521A",
+          "state": "declarations_disagree"
+        },
+        "proof": "f3f96ed0af2bd8d678633d1d4f98a65902941cfca090dba950229609c5f061d8",
+        "query": {
+          "allergen": "soy",
+          "item": "oat-bowl",
+          "lot": "L521A",
+          "serving_day": "2026-09-08",
+          "site": "west-kitchen",
+          "words": "大豆 燕麦 豆乳 lot"
+        },
+        "saved_epoch": 1,
+        "thread": "guardian-l521-20260908",
+        "turn": 1
+      },
+      "replayed": false,
+      "error": null
+    },
+    {
+      "phase": "t6-check-citation-ref2-kitchen-original-still-live",
+      "action": "check-citation",
+      "request": {
+        "collection": "allergy-desk",
+        "actor": "desk-operator",
+        "channel": "guardian-copy",
+        "query": {
+          "words": "大豆 燕麦 豆乳 lot",
+          "site": "west-kitchen",
+          "serving_day": "2026-09-08",
+          "item": "oat-bowl",
+          "lot": "L521A",
+          "allergen": "soy"
+        },
+        "fingerprint": "225ed4c8e2517fdf102bc1103c8cb1a2ec9031ca4e460a61b99e0f3ed288db93"
+      },
+      "response": {
+        "authority_epoch": 1,
+        "citation": {
+          "excerpt": "燕麦餐台账对应 L521A,登记大豆为可能含有。",
+          "fingerprint": "225ed4c8e2517fdf102bc1103c8cb1a2ec9031ca4e460a61b99e0f3ed288db93",
+          "revision": 1,
+          "source": "reference-2",
+          "title": "西区厨房 9 月 8 日领料单"
+        },
+        "valid": true
+      },
+      "replayed": false,
+      "error": null
+    },
+    {
+      "phase": "t6-check-citation-ref1-morning-package-no-longer-cited",
+      "action": "check-citation",
+      "request": {
+        "collection": "allergy-desk",
+        "actor": "desk-operator",
+        "channel": "guardian-copy",
+        "query": {
+          "words": "大豆 燕麦 豆乳 lot",
+          "site": "west-kitchen",
+          "serving_day": "2026-09-08",
+          "item": "oat-bowl",
+          "lot": "L521A",
+          "allergen": "soy"
+        },
+        "fingerprint": "98f1c7df2c0ebd342ef88188ca3e627bc25cc3a1999321eba3fc20de3c2f9946"
+      },
+      "response": {
+        "authority_epoch": 1,
+        "valid": false
+      },
+      "replayed": false,
+      "error": null
+    },
+    {
+      "phase": "t6-check-citation-correction-rev1-superseded",
+      "action": "check-citation",
+      "request": {
+        "collection": "allergy-desk",
+        "actor": "desk-operator",
+        "channel": "guardian-copy",
+        "query": {
+          "words": "大豆 燕麦 豆乳 lot",
+          "site": "west-kitchen",
+          "serving_day": "2026-09-08",
+          "item": "oat-bowl",
+          "lot": "L521A",
+          "allergen": "soy"
+        },
+        "fingerprint": "0e2c236da02b74a9fcde301353577944cbc5383cf3aaedfdfeff443ad1dca822"
+      },
+      "response": {
+        "authority_epoch": 1,
+        "valid": false
+      },
+      "replayed": false,
+      "error": null
+    },
+    {
+      "phase": "t6-check-citation-correction-rev2-current",
+      "action": "check-citation",
+      "request": {
+        "collection": "allergy-desk",
+        "actor": "desk-operator",
+        "channel": "guardian-copy",
+        "query": {
+          "words": "大豆 燕麦 豆乳 lot",
+          "site": "west-kitchen",
+          "serving_day": "2026-09-08",
+          "item": "oat-bowl",
+          "lot": "L521A",
+          "allergen": "soy"
+        },
+        "fingerprint": "46935c81aa6b0a94a6e47a1e4a1784de52cf36c1fdceab0e2efd673fc14ec51d"
+      },
+      "response": {
+        "authority_epoch": 1,
+        "citation": {
+          "excerpt": "上游更正更新:经供应商复核,9月8日燕麦餐 L521A、L521B 两批配料表均列豆乳,大豆声明为含有;本更新版取代同一来源的前一更正版本,批号覆盖范围仍为 L521A、L521B 两个批号。",
+          "fingerprint": "46935c81aa6b0a94a6e47a1e4a1784de52cf36c1fdceab0e2efd673fc14ec51d",
+          "revision": 2,
+          "source": "supplier-correction-L521",
+          "title": "供应商更正单(更新版):9月8日燕麦餐 L521A/L521B"
+        },
+        "valid": true
+      },
+      "replayed": false,
+      "error": null
+    },
+    {
+      "phase": "t6-citation-coverage-A-final",
+      "action": "citation-coverage",
+      "request": {
+        "collection": "allergy-desk",
+        "actor": "desk-operator",
+        "channel": "guardian-copy",
+        "query": {
+          "words": "大豆 燕麦 豆乳 lot",
+          "site": "west-kitchen",
+          "serving_day": "2026-09-08",
+          "item": "oat-bowl",
+          "lot": "L521A",
+          "allergen": "soy"
+        }
+      },
+      "response": {
+        "authority_epoch": 1,
+        "catalog_generation": 7,
+        "coverage": [
+          {
+            "matched": [
+              "乳",
+              "大",
+              "燕",
+              "豆",
+              "麦"
+            ],
+            "missing": [
+              "lot"
+            ],
+            "revision": 2,
+            "source": "supplier-correction-L521",
+            "weighted_matches": 12
+          },
+          {
+            "matched": [
+              "大",
+              "燕",
+              "豆",
+              "麦"
+            ],
+            "missing": [
+              "lot",
+              "乳"
+            ],
+            "revision": 1,
+            "source": "reference-2",
+            "weighted_matches": 4
+          }
+        ]
+      },
+      "replayed": false,
+      "error": null
+    }
+  ]
+}

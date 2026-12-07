@@ -1,0 +1,13 @@
+{
+  "collection": "allergy-desk",
+  "actor": "desk-operator",
+  "channel": "guardian-copy",
+  "query": {
+    "words": "大豆 燕麦 豆乳 lot",
+    "site": "west-kitchen",
+    "serving_day": "2026-09-08",
+    "item": "oat-bowl",
+    "lot": "L521B",
+    "allergen": "soy"
+  }
+}
