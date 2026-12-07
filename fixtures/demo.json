@@ -1,0 +1,433 @@
+[
+  {
+    "action": "establish-collection",
+    "data": {
+      "collection": "allergy-desk",
+      "clock": 10
+    },
+    "expect": {
+      "clock": 10
+    }
+  },
+  {
+    "action": "grant-reader-scope",
+    "data": {
+      "collection": "allergy-desk",
+      "actor": "desk-operator",
+      "epoch": 1,
+      "starts": 10,
+      "expires": 85,
+      "scopes": [
+        "reader"
+      ],
+      "channels": [
+        "guardian-copy"
+      ]
+    },
+    "expect": {
+      "epoch": 1
+    }
+  },
+  {
+    "action": "intake-lot-declarations",
+    "data": {
+      "collection": "allergy-desk",
+      "import_id": "morning-records",
+      "rows": [
+        {
+          "revision": 1,
+          "known_at": 10,
+          "starts": 10,
+          "until": 90,
+          "scope": "reader",
+          "source": "reference-1",
+          "record": {
+            "title": "供应商 L521A 包装标签扫描件",
+            "excerpt": "L521A 大豆：可能含有。",
+            "site": "west-kitchen",
+            "serving_day": "2026-09-08",
+            "item": "oat-bowl",
+            "lots": [
+              "L521A"
+            ],
+            "document": "package-label",
+            "declarations": {
+              "soy": "may-contain",
+              "wheat": "declared"
+            },
+            "exception": false
+          }
+        },
+        {
+          "revision": 1,
+          "known_at": 10,
+          "starts": 10,
+          "until": 90,
+          "scope": "reader",
+          "source": "reference-2",
+          "record": {
+            "title": "西区厨房 9 月 8 日领料单",
+            "excerpt": "燕麦餐台账对应 L521A，登记大豆为可能含有。",
+            "site": "west-kitchen",
+            "serving_day": "2026-09-08",
+            "item": "oat-bowl",
+            "lots": [
+              "L521A"
+            ],
+            "document": "kitchen-record",
+            "declarations": {
+              "soy": "may-contain",
+              "wheat": "declared"
+            },
+            "exception": false
+          }
+        },
+        {
+          "revision": 1,
+          "known_at": 10,
+          "starts": 10,
+          "until": 90,
+          "scope": "reader",
+          "source": "intake-damaged",
+          "record": {
+            "title": "供应商 L521A 包装标签扫描件",
+            "excerpt": "L521A 大豆：可能含有。",
+            "site": "west-kitchen",
+            "serving_day": "2026-09-08",
+            "item": "oat-bowl",
+            "lots": [
+              "L521A"
+            ],
+            "document": "package-label",
+            "declarations": {
+              "soy": "safe"
+            },
+            "exception": false
+          }
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 2,
+      "rejected": [
+        {
+          "row": 3,
+          "code": "invalid_source"
+        }
+      ]
+    }
+  },
+  {
+    "action": "intake-lot-declarations",
+    "data": {
+      "collection": "allergy-desk",
+      "import_id": "morning-records",
+      "rows": [
+        {
+          "revision": 1,
+          "known_at": 10,
+          "starts": 10,
+          "until": 90,
+          "scope": "reader",
+          "source": "reference-1",
+          "record": {
+            "title": "供应商 L521A 包装标签扫描件",
+            "excerpt": "L521A 大豆：可能含有。",
+            "site": "west-kitchen",
+            "serving_day": "2026-09-08",
+            "item": "oat-bowl",
+            "lots": [
+              "L521A"
+            ],
+            "document": "package-label",
+            "declarations": {
+              "soy": "may-contain",
+              "wheat": "declared"
+            },
+            "exception": false
+          }
+        },
+        {
+          "revision": 1,
+          "known_at": 10,
+          "starts": 10,
+          "until": 90,
+          "scope": "reader",
+          "source": "reference-2",
+          "record": {
+            "title": "西区厨房 9 月 8 日领料单",
+            "excerpt": "燕麦餐台账对应 L521A，登记大豆为可能含有。",
+            "site": "west-kitchen",
+            "serving_day": "2026-09-08",
+            "item": "oat-bowl",
+            "lots": [
+              "L521A"
+            ],
+            "document": "kitchen-record",
+            "declarations": {
+              "soy": "may-contain",
+              "wheat": "declared"
+            },
+            "exception": false
+          }
+        },
+        {
+          "revision": 1,
+          "known_at": 10,
+          "starts": 10,
+          "until": 90,
+          "scope": "reader",
+          "source": "intake-damaged",
+          "record": {
+            "title": "供应商 L521A 包装标签扫描件",
+            "excerpt": "L521A 大豆：可能含有。",
+            "site": "west-kitchen",
+            "serving_day": "2026-09-08",
+            "item": "oat-bowl",
+            "lots": [
+              "L521A"
+            ],
+            "document": "package-label",
+            "declarations": {
+              "soy": "safe"
+            },
+            "exception": false
+          }
+        }
+      ]
+    },
+    "expect": {
+      "replayed": true
+    }
+  },
+  {
+    "action": "trace-menu-declaration",
+    "data": {
+      "collection": "allergy-desk",
+      "actor": "desk-operator",
+      "channel": "guardian-copy",
+      "query": {
+        "words": "豆乳 lot",
+        "site": "west-kitchen",
+        "serving_day": "2026-09-08",
+        "item": "oat-bowl",
+        "lot": "L521A",
+        "allergen": "soy"
+      }
+    },
+    "expect": {
+      "decision": {
+        "state": "declaration_documented",
+        "handoff": true,
+        "allergen": "soy",
+        "lot": "L521A",
+        "declaration": "may-contain",
+        "classification": "label-transcription-only",
+        "correction": false
+      }
+    }
+  },
+  {
+    "action": "open-lot-question",
+    "data": {
+      "collection": "allergy-desk",
+      "actor": "desk-operator",
+      "channel": "guardian-copy",
+      "query": {
+        "words": "豆乳 lot",
+        "site": "west-kitchen",
+        "serving_day": "2026-09-08",
+        "item": "oat-bowl",
+        "lot": "L521A",
+        "allergen": "soy"
+      },
+      "thread": "morning-counter-21"
+    },
+    "expect": {
+      "decision": {
+        "state": "declaration_documented",
+        "handoff": true,
+        "allergen": "soy",
+        "lot": "L521A",
+        "declaration": "may-contain",
+        "classification": "label-transcription-only",
+        "correction": false
+      },
+      "turn": 1
+    }
+  },
+  {
+    "action": "prepare-handoff",
+    "data": {
+      "thread": "morning-counter-21",
+      "actor": "desk-operator",
+      "receipt": "handoff-01",
+      "turn": 1
+    },
+    "expect": {
+      "state": "draft"
+    }
+  },
+  {
+    "action": "issue-handoff",
+    "data": {
+      "thread": "morning-counter-21",
+      "actor": "desk-operator",
+      "receipt": "handoff-01"
+    },
+    "expect": {
+      "state": "sent",
+      "decision": {
+        "state": "declaration_documented",
+        "handoff": true,
+        "allergen": "soy",
+        "lot": "L521A",
+        "declaration": "may-contain",
+        "classification": "label-transcription-only",
+        "correction": false
+      }
+    }
+  },
+  {
+    "action": "intake-lot-declarations",
+    "data": {
+      "collection": "allergy-desk",
+      "import_id": "dated-correction",
+      "rows": [
+        {
+          "revision": 1,
+          "known_at": 20,
+          "starts": 20,
+          "until": 90,
+          "scope": "reader",
+          "source": "reference-addendum",
+          "record": {
+            "title": "供应商 L521A 包装标签扫描件",
+            "excerpt": "供应商更正：L521A 配料列有豆乳。",
+            "site": "west-kitchen",
+            "serving_day": "2026-09-08",
+            "item": "oat-bowl",
+            "lots": [
+              "L521A"
+            ],
+            "document": "supplier-correction",
+            "declarations": {
+              "soy": "declared"
+            },
+            "exception": false
+          }
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 1
+    }
+  },
+  {
+    "action": "trace-menu-declaration",
+    "data": {
+      "collection": "allergy-desk",
+      "actor": "desk-operator",
+      "channel": "guardian-copy",
+      "query": {
+        "words": "豆乳 lot",
+        "site": "west-kitchen",
+        "serving_day": "2026-09-08",
+        "item": "oat-bowl",
+        "lot": "L521A",
+        "allergen": "soy"
+      }
+    },
+    "expect": {
+      "decision": {
+        "state": "declaration_documented",
+        "handoff": true,
+        "allergen": "soy",
+        "lot": "L521A",
+        "declaration": "may-contain",
+        "classification": "label-transcription-only",
+        "correction": false
+      }
+    }
+  },
+  {
+    "action": "advance-reading-clock",
+    "data": {
+      "collection": "allergy-desk",
+      "clock": 20,
+      "expected": 10
+    },
+    "expect": {
+      "clock": 20
+    }
+  },
+  {
+    "action": "reread-answer",
+    "data": {
+      "thread": "morning-counter-21",
+      "actor": "desk-operator",
+      "turn": 1
+    },
+    "expect": {
+      "changed": true,
+      "decision": {
+        "state": "declarations_disagree",
+        "handoff": false,
+        "allergen": "soy",
+        "lot": "L521A"
+      }
+    }
+  },
+  {
+    "action": "issue-handoff",
+    "data": {
+      "thread": "morning-counter-21",
+      "actor": "desk-operator",
+      "receipt": "handoff-01"
+    },
+    "error": 410
+  },
+  {
+    "action": "refine-question",
+    "data": {
+      "thread": "morning-counter-21",
+      "actor": "desk-operator",
+      "expected_turn": 1,
+      "changes": {
+        "lot": "L521B"
+      }
+    },
+    "expect": {
+      "turn": 2
+    }
+  },
+  {
+    "action": "revoke-reader-scope",
+    "data": {
+      "collection": "allergy-desk",
+      "actor": "desk-operator",
+      "epoch": 2,
+      "starts": 20
+    },
+    "expect": {
+      "epoch": 2
+    }
+  },
+  {
+    "action": "trace-menu-declaration",
+    "data": {
+      "collection": "allergy-desk",
+      "actor": "desk-operator",
+      "channel": "guardian-copy",
+      "query": {
+        "words": "豆乳 lot",
+        "site": "west-kitchen",
+        "serving_day": "2026-09-08",
+        "item": "oat-bowl",
+        "lot": "L521A",
+        "allergen": "soy"
+      }
+    },
+    "error": 403
+  }
+]
